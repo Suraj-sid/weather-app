@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Report App</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <button class="theme-toggle" id="themeToggle" type="button">
+            🌙
+        </button>
+
+        <h1>Weather Report</h1>
+
+        <p class="muted">Check the current weather of any city</p>
+
+        <form method="POST" id="weatherForm">
+
+            <input type="text" name="city" placeholder="Enter city name" value="{{ city }}" required>
+
+            <button type="submit" class="submit" id="submitBtn">
+                <span id="btnText">Get Weather</span>
+                <span class="spinner" id="spinner"></span>
+            </button>
+
+        </form>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if weather %}
+
+        <div class="report">
+
+            <h2>{{ weather.city }}, {{ weather.country }}</h2>
+
+            <p class="muted">{{ weather.time }}</p>
+
+            <div class="temperature">
+                {{ weather.temp }} °C
+            </div>
+
+            <p class="condition">
+                {{ weather.icon }} {{ weather.condition }}
+            </p>
+
+            <p>Feels Like: {{ weather.feels }} °C</p>
+            <p>Humidity: {{ weather.humidity }}%</p>
+            <p>Wind Speed: {{ weather.wind }} km/h</p>
+            <p>Precipitation: {{ weather.rain }} mm</p>
+
+        </div>
+
+        {% endif %}
+
+        <p class="muted">
+            Live data from Open-Meteo · Free API
+        </p>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
