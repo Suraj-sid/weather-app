@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@vgpu/wgsl": "^0.6.0",
+    "motion": "^15.0.2",
+    "vgpu": "^0.6.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "scripts": {
+    "build": "vite build"
+  }
+}

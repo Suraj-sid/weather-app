@@ -1,5 +1,6 @@
 
 from flask import Flask, request, render_template
+from datetime import datetime
 import requests
 
 app = Flask(__name__)
@@ -45,13 +46,14 @@ def home():
 
         else:
             try:
-                # Get city coordinates
+                # Get city coordinates (India only)
                 geo = requests.get(
                     "https://geocoding-api.open-meteo.com/v1/search",
                     params={
                         "name": city,
-                        "count": 1,
-                        "language": "en"
+                        "count": 10,
+                        "language": "en",
+                        "countryCode": "IN"
                     },
                     timeout=10
                 )
@@ -60,7 +62,7 @@ def home():
                 results = geo.json().get("results", [])
 
                 if not results:
-                    error = "City not found. Check the spelling."
+                    error = "City not found in India. Check the spelling."
 
                 else:
                     place = results[0]
@@ -86,10 +88,16 @@ def home():
                     current = response.json()["current"]
                     code = current["weather_code"]
 
+                    # Format date and time
+                    formatted_time = datetime.fromisoformat(
+                        current["time"]
+                    ).strftime("%A, %d %B %Y · %I:%M %p")
+
+                    # Prepare weather data
                     weather = {
                         "city": place["name"],
                         "country": place.get("country", ""),
-                        "time": current["time"],
+                        "time": formatted_time,
                         "condition": CODES.get(code, "Unknown"),
                         "icon": ICONS.get(code, "🌡️"),
                         "temp": current["temperature_2m"],

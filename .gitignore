@@ -1,5 +1,11 @@
-venv/
-.venv/
+# Python
 __pycache__/
 *.pyc
+venv/
 .env
+
+# Node
+node_modules/
+
+# Build files
+dist/

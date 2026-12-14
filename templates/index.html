@@ -12,63 +12,175 @@
 
 <body>
 
-    <div class="container">
+    <!-- PARTICLE ANIMATION BACKGROUND -->
+    <div class="particle-background">
+        <canvas id="particleCanvas"></canvas>
+        <output class="speedometer">1.00×</output>
+    </div>
 
-        <button class="theme-toggle" id="themeToggle" type="button">
+    <!-- MAIN WEATHER CONTAINER -->
+    <main class="container">
+
+        <!-- THEME TOGGLE -->
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
             🌙
         </button>
 
-        <h1>Weather Report</h1>
+        <!-- APP HEADER -->
+        <header class="app-header">
+            <h1>Weather Report</h1>
+            <p class="muted">
+                Check the current weather of any city
+            </p>
+        </header>
 
-        <p class="muted">Check the current weather of any city</p>
-
+        <!-- CITY SEARCH -->
         <form method="POST" id="weatherForm">
 
-            <input type="text" name="city" placeholder="Enter city name" value="{{ city }}" required>
+            <input type="text" name="city" id="cityInput" placeholder="Enter city name" value="{{ city }}"
+                autocomplete="off" required aria-label="Enter city name">
 
             <button type="submit" class="submit" id="submitBtn">
+
                 <span id="btnText">Get Weather</span>
-                <span class="spinner" id="spinner"></span>
+
+                <span class="spinner" id="spinner">
+                </span>
+
             </button>
 
         </form>
 
+        <!-- ERROR MESSAGE -->
         {% if error %}
-        <p class="error">{{ error }}</p>
+        <div class="error">
+            {{ error }}
+        </div>
         {% endif %}
 
+        <!-- WEATHER RESULT -->
         {% if weather %}
 
-        <div class="report">
+        <section class="report">
 
-            <h2>{{ weather.city }}, {{ weather.country }}</h2>
+            <!-- LOCATION HEADER -->
+            <div class="weather-header">
 
-            <p class="muted">{{ weather.time }}</p>
+                <div class="location-details">
+                    <span class="section-label">
+                        CURRENT LOCATION
+                    </span>
 
-            <div class="temperature">
-                {{ weather.temp }} °C
+                    <h2>
+                        {{ weather.city }}, {{ weather.country }}
+                    </h2>
+
+                    <p class="weather-time">
+                        {{ weather.time }}
+                    </p>
+                </div>
+
+                <div class="location-icon">
+                    📍
+                </div>
+
             </div>
 
-            <p class="condition">
-                {{ weather.icon }} {{ weather.condition }}
-            </p>
+            <!-- MAIN WEATHER DISPLAY -->
+            <div class="weather-main">
 
-            <p>Feels Like: {{ weather.feels }} °C</p>
-            <p>Humidity: {{ weather.humidity }}%</p>
-            <p>Wind Speed: {{ weather.wind }} km/h</p>
-            <p>Precipitation: {{ weather.rain }} mm</p>
+                <div class="weather-icon">
+                    {{ weather.icon }}
+                </div>
 
-        </div>
+                <div class="temperature">
+                    {{ weather.temp }}<span>°C</span>
+                </div>
+
+                <p class="condition">
+                    {{ weather.condition }}
+                </p>
+
+            </div>
+
+            <!-- WEATHER INFORMATION -->
+            <div class="weather-metrics">
+
+                <!-- FEELS LIKE -->
+                <div class="metric-card">
+
+                    <div class="metric-icon">
+                        🌡️
+                    </div>
+
+                    <div class="metric-info">
+                        <span>Feels Like</span>
+                        <strong>{{ weather.feels }}°C</strong>
+                    </div>
+
+                </div>
+
+                <!-- HUMIDITY -->
+                <div class="metric-card">
+
+                    <div class="metric-icon">
+                        💧
+                    </div>
+
+                    <div class="metric-info">
+                        <span>Humidity</span>
+                        <strong>{{ weather.humidity }}%</strong>
+                    </div>
+
+                </div>
+
+                <!-- WIND SPEED -->
+                <div class="metric-card">
+
+                    <div class="metric-icon">
+                        💨
+                    </div>
+
+                    <div class="metric-info">
+                        <span>Wind Speed</span>
+                        <strong>{{ weather.wind }} km/h</strong>
+                    </div>
+
+                </div>
+
+                <!-- PRECIPITATION -->
+                <div class="metric-card">
+
+                    <div class="metric-icon">
+                        🌧️
+                    </div>
+
+                    <div class="metric-info">
+                        <span>Precipitation</span>
+                        <strong>{{ weather.rain }} mm</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
 
         {% endif %}
 
-        <p class="muted">
-            Live data from Open-Meteo · Free API
-        </p>
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>Live data from Open-Meteo · Free API</p>
+        </footer>
 
-    </div>
+    </main>
 
+    <!-- EXISTING THEME AND FORM JAVASCRIPT -->
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    <!-- PARTICLE ANIMATION -->
+    <script type="module" src="{{ url_for('static', filename='dist/animation.js') }}">
+    </script>
 
 </body>
 

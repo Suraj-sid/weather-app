@@ -1,140 +1,359 @@
-/* Theme Colors */
+
+/* =========================================
+   1. THEME COLORS
+========================================= */
+
 :root {
-    --bg-grad-1: #60a5fa;
-    --bg-grad-2: #c4b5fd;
-    --card-bg: rgba(255, 255, 255, 0.9);
-    --card-border: rgba(255, 255, 255, 0.6);
-    --text: #0f172a;
-    --text-muted: #64748b;
+    --bg-grad-1: #080b18;
+    --bg-grad-2: #11152c;
+
+    --card-bg: rgba(15, 23, 42, 0.30);
+    --card-border: rgba(148, 163, 184, 0.30);
+
+    --text: #f8fafc;
+    --text-muted: #a5b4c8;
+
+    --primary: #60a5fa;
+    --primary-hover: #3b82f6;
+
+    --input-bg: rgba(15, 23, 42, 0.48);
+    --input-border: rgba(148, 163, 184, 0.35);
+
+    --report-bg: rgba(15, 23, 42, 0.30);
+
+    --error: #f87171;
+
+    --shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+}
+
+/* LIGHT THEME */
+
+[data-theme="light"] {
+    --bg-grad-1: #dbeafe;
+    --bg-grad-2: #ede9fe;
+
+    --card-bg: rgba(255, 255, 255, 0.48);
+    --card-border: rgba(255, 255, 255, 0.65);
+
+    --text: #172554;
+    --text-muted: #475569;
+
     --primary: #2563eb;
     --primary-hover: #1d4ed8;
-    --input-bg: #ffffff;
-    --input-border: #cbd5e1;
-    --report-bg: #eff6ff;
+
+    --input-bg: rgba(255, 255, 255, 0.65);
+    --input-border: rgba(100, 116, 139, 0.35);
+
+    --report-bg: rgba(255, 255, 255, 0.35);
+
     --error: #dc2626;
-    --shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+
+    --shadow: 0 20px 60px rgba(30, 41, 59, 0.16);
 }
 
-/* Dark Theme */
-[data-theme="dark"] {
-    --bg-grad-1: #0f172a;
-    --bg-grad-2: #1e1b4b;
-    --card-bg: rgba(30, 41, 59, 0.85);
-    --card-border: rgba(148, 163, 184, 0.25);
-    --text: #f1f5f9;
-    --text-muted: #94a3b8;
-    --primary: #3b82f6;
-    --primary-hover: #60a5fa;
-    --input-bg: #0f172a;
-    --input-border: #334155;
-    --report-bg: rgba(59, 130, 246, 0.1);
-    --error: #f87171;
-    --shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-}
+/* =========================================
+   2. GLOBAL STYLING
+========================================= */
 
-/* General Styling */
 * {
     box-sizing: border-box;
-    transition: background-color 0.3s ease,
-        color 0.3s ease,
-        border-color 0.3s ease;
 }
 
-/* Body */
+html {
+    min-height: 100%;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: linear-gradient(135deg,
-            var(--bg-grad-1),
-            var(--bg-grad-2));
+
+    padding: 30px 20px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        var(--bg-grad-1),
+        var(--bg-grad-2)
+    );
+
     background-attachment: fixed;
+
     color: var(--text);
+
+    position: relative;
+    isolation: isolate;
 }
 
-/* Main Container */
-.container {
+/* =========================================
+   3. PARTICLE ANIMATION
+========================================= */
+
+.particle-background {
+    position: fixed;
+    inset: 0;
+
+    z-index: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    background: transparent;
+
+    opacity: 1;
+}
+
+#particleCanvas {
     width: 100%;
-    max-width: 480px;
-    padding: 30px;
-    text-align: center;
-    background: var(--card-bg);
+    height: 100%;
+
+    display: block;
+
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+#particleCanvas.is-ready {
+    opacity: 1;
+}
+
+/* =========================================
+   4. SPEEDOMETER
+========================================= */
+
+.speedometer {
+    position: absolute;
+
+    right: 22px;
+    bottom: 20px;
+
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    padding: 8px 14px;
+
+    border-radius: 30px;
+
+    background: rgba(15, 23, 42, 0.38);
+
+    border: 1px solid rgba(148, 163, 184, 0.25);
+
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    box-shadow: var(--shadow);
-    position: relative;
 }
 
-/* Theme Toggle */
+/* =========================================
+   5. MAIN WEATHER CONTAINER
+========================================= */
+
+.container {
+    width: 100%;
+    max-width: 520px;
+
+    padding: 38px 36px;
+
+    text-align: center;
+
+    background: var(--card-bg);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border: 1px solid var(--card-border);
+
+    border-radius: 26px;
+
+    box-shadow: var(--shadow);
+
+    position: relative;
+    z-index: 1;
+
+    overflow: hidden;
+
+    animation: cardAppear 0.8s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   6. THEME TOGGLE
+========================================= */
+
 .theme-toggle {
     position: absolute;
-    top: 16px;
-    right: 16px;
-    width: 40px;
-    height: 40px;
+
+    top: 18px;
+    right: 18px;
+
+    width: 42px;
+    height: 42px;
+
     border-radius: 50%;
-    border: 1px solid var(--input-border);
-    background: var(--input-bg);
+
+    border: 1px solid var(--card-border);
+
+    background: rgba(255, 255, 255, 0.10);
+
     color: var(--text);
-    font-size: 18px;
+
+    font-size: 19px;
+
     cursor: pointer;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    transition: transform 0.3s ease;
 }
 
 .theme-toggle:hover {
-    transform: scale(1.1) rotate(15deg);
+    transform: rotate(20deg) scale(1.1);
 }
 
-/* Heading */
+/* =========================================
+   7. APP HEADER
+========================================= */
+
+.app-header {
+    margin-bottom: 25px;
+}
+
 h1 {
-    color: var(--primary);
-    margin-top: 8px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+
+    font-size: 36px;
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    background: linear-gradient(
+        90deg,
+        #60a5fa,
+        #a78bfa,
+        #ec4899
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
 }
 
-/* Input */
+h2 {
+    color: var(--text);
+}
+
+.muted {
+    color: var(--text-muted);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   8. CITY SEARCH INPUT
+========================================= */
+
 input {
     width: 100%;
-    padding: 13px;
-    margin: 12px 0;
+
+    padding: 15px 17px;
+    margin: 8px 0 12px;
+
     border: 1px solid var(--input-border);
-    border-radius: 8px;
+
+    border-radius: 12px;
+
     font-size: 16px;
+
     background: var(--input-bg);
+
     color: var(--text);
+
     outline: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+input::placeholder {
+    color: var(--text-muted);
 }
 
 input:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.16);
 }
 
-/* Submit Button */
+/* =========================================
+   9. GET WEATHER BUTTON
+========================================= */
+
 button.submit {
     width: 100%;
-    padding: 13px;
+
+    padding: 15px;
+
+    margin-top: 2px;
+
     color: white;
-    background: var(--primary);
+
+    background: linear-gradient(
+        100deg,
+        #3b82f6,
+        #6366f1
+    );
+
     border: none;
-    border-radius: 8px;
+
+    border-radius: 12px;
+
     font-size: 16px;
+    font-weight: 700;
+
     cursor: pointer;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     gap: 8px;
+
+    box-shadow: 0 8px 22px rgba(59, 130, 246, 0.25);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 button.submit:hover {
-    background: var(--primary-hover);
+    transform: translateY(-2px);
+
+    box-shadow: 0 12px 28px rgba(59, 130, 246, 0.38);
+}
+
+button.submit:active {
+    transform: scale(0.98);
 }
 
 button.submit:disabled {
@@ -142,14 +361,22 @@ button.submit:disabled {
     cursor: wait;
 }
 
-/* Loading Spinner */
+/* =========================================
+   10. LOADING SPINNER
+========================================= */
+
 .spinner {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
+
     border: 2px solid rgba(255, 255, 255, 0.4);
+
     border-top-color: white;
+
     border-radius: 50%;
+
     animation: spin 0.7s linear infinite;
+
     display: none;
 }
 
@@ -159,21 +386,51 @@ button.submit:disabled {
     }
 }
 
-/* Weather Report */
-.report {
-    margin-top: 24px;
-    padding: 20px;
-    background: var(--report-bg);
-    border-radius: 12px;
-    text-align: left;
-    animation: fadeIn 0.4s ease;
+/* =========================================
+   11. ERROR MESSAGE
+========================================= */
+
+.error {
+    color: var(--error);
+
+    font-size: 14px;
+
+    margin-top: 15px;
+    padding: 12px;
+
+    background: rgba(248, 113, 113, 0.10);
+
+    border: 1px solid rgba(248, 113, 113, 0.25);
+
+    border-radius: 10px;
 }
 
-/* Fade Animation */
-@keyframes fadeIn {
+/* =========================================
+   12. WEATHER REPORT
+========================================= */
+
+.report {
+    margin-top: 28px;
+    padding: 24px;
+
+    background: var(--report-bg);
+
+    border: 1px solid var(--card-border);
+
+    border-radius: 20px;
+
+    text-align: left;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    animation: reportAppear 0.6s ease;
+}
+
+@keyframes reportAppear {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(15px);
     }
 
     to {
@@ -182,27 +439,303 @@ button.submit:disabled {
     }
 }
 
-/* Temperature */
-.temperature {
-    font-size: 46px;
-    font-weight: bold;
+/* =========================================
+   13. LOCATION HEADER
+========================================= */
+
+.weather-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.section-label {
+    display: block;
+
     color: var(--primary);
-    text-align: center;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 8px;
 }
 
-/* Weather Condition */
-.condition {
-    text-align: center;
-    margin: 4px 0;
+.weather-header h2 {
+    margin: 0 0 6px;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: var(--text);
+    overflow-wrap: anywhere;
 }
 
-/* Error Message */
-.error {
-    color: var(--error);
-}
+.weather-time {
+    margin: 0;
 
-/* Muted Text */
-.muted {
     color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+.location-icon {
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 14px;
+
+    background: rgba(96, 165, 250, 0.12);
+
+    font-size: 22px;
+}
+
+/* =========================================
+   14. MAIN WEATHER DISPLAY
+========================================= */
+
+.weather-main {
+    text-align: center;
+
+    padding: 22px 10px 26px;
+}
+
+.weather-icon {
+    font-size: 58px;
+
+    margin-bottom: 5px;
+
+    animation: weatherFloat 3s ease-in-out infinite;
+}
+
+@keyframes weatherFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+.weather-main .temperature {
+    font-size: 66px;
+
+    font-weight: 800;
+
+    line-height: 1.1;
+
+    color: var(--text);
+
+    margin: 8px 0;
+}
+
+.temperature span {
+    font-size: 30px;
+
+    color: var(--primary);
+}
+
+.weather-main .condition {
+    margin: 8px 0 0;
+
+    color: var(--text-muted);
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* =========================================
+   15. WEATHER METRICS GRID
+========================================= */
+
+.weather-metrics {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.metric-card {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+
+    padding: 15px 12px;
+
+    background: rgba(148, 163, 184, 0.09);
+
+    border: 1px solid rgba(148, 163, 184, 0.17);
+
+    border-radius: 14px;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-4px);
+
+    background: rgba(96, 165, 250, 0.13);
+
+    border-color: rgba(96, 165, 250, 0.4);
+}
+
+.metric-icon {
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+
+    background: rgba(96, 165, 250, 0.12);
+
+    border-radius: 12px;
+}
+
+.metric-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.metric-info span {
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+.metric-info strong {
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   16. FOOTER
+========================================= */
+
+.app-footer {
+    margin-top: 20px;
+}
+
+.app-footer p {
+    color: var(--text-muted);
+
     font-size: 13px;
+
+    margin: 0;
+}
+
+/* =========================================
+   17. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 14px;
+    }
+
+    .container {
+        max-width: 100%;
+
+        padding: 38px 22px;
+
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .report {
+        padding: 17px;
+    }
+
+    .weather-main .temperature {
+        font-size: 54px;
+    }
+
+    .weather-icon {
+        font-size: 48px;
+    }
+
+    .weather-metrics {
+        gap: 9px;
+    }
+
+    .metric-card {
+        padding: 12px 9px;
+        gap: 8px;
+    }
+
+    .metric-icon {
+        width: 34px;
+        height: 34px;
+
+        font-size: 18px;
+    }
+
+    .metric-info strong {
+        font-size: 13px;
+    }
+
+    .speedometer {
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .weather-metrics {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================
+   18. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }
